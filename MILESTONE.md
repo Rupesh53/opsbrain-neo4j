@@ -1,3 +1,14 @@
+Capability	Dynatrace	BigPanda	Komodor	Harness	Your concept
+Knowledge graph	Yes	Yes	Yes	Yes	Yes
+Kubernetes intelligence	Yes	Integrations	Strong	Yes	Yes
+Terraform intelligence	Integrations	Change context	Integrations	Strong	Yes
+Databricks intelligence	Integrations	Not core	Not core	Not core	Planned
+AI root cause analysis	Yes	Yes	Yes	Partial	Planned
+Cost optimization	Yes	Limited	Yes	Yes	Planned
+Repository YAML discovery	Not core	Not core	Not core	Partial	Core focus
+Cross-platform dependency graph	Yes	Yes	Yes	Yes	Planned
+
+
 Milestone 1 – Infrastructure Intelligence
 Start here
 
