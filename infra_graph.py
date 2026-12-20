@@ -4,7 +4,7 @@ from neo4j import GraphDatabase
 # Neo4j local connection
 URI = "bolt://localhost:7687"
 USERNAME = "neo4j"
-PASSWORD = "xxxx"
+PASSWORD = "DevOps12345"
 
 driver = GraphDatabase.driver(
     URI,
@@ -78,6 +78,38 @@ def check_kafka_impact(tx):
         print("No dependent applications found.")
 
 
+
+def check_failure_impact(tx, failed_infrastructure):
+
+    query = """
+    MATCH (app:Application)-[r]->(infra:Infrastructure)
+    WHERE infra.name = $failed_infrastructure
+
+    RETURN app.name AS affected_application,
+           type(r) AS dependency_type
+    """
+
+    result = tx.run(
+        query,
+        failed_infrastructure=failed_infrastructure
+    )
+
+    records = list(result)
+
+    print(f"\n--- Failure Impact: {failed_infrastructure} ---")
+
+    if not records:
+        print("No dependent applications found.")
+        return
+
+    for record in records:
+        print(
+            f"Potentially affected: "
+            f"{record['affected_application']} "
+            f"(Relationship: {record['dependency_type']})"
+        )
+
+
 def main():
     try:
         driver.verify_connectivity()
@@ -85,15 +117,26 @@ def main():
 
         with driver.session() as session:
             session.execute_write(create_infrastructure)
+
             session.execute_read(show_all_dependencies)
-            session.execute_read(check_kafka_impact)
+
+            session.execute_read(
+                check_failure_impact, "Kafka-01"
+            )
+
+            session.execute_read(
+                check_failure_impact, "Azure-SQL-01"
+            )
+
+            session.execute_read(
+                check_failure_impact, "AKS-01"
+            )
 
     except Exception as error:
         print("Error:", error)
 
     finally:
         driver.close()
-
-
+        
 if __name__ == "__main__":
     main()
