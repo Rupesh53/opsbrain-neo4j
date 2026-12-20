@@ -4,7 +4,7 @@ from neo4j import GraphDatabase
 # Neo4j local connection
 URI = "bolt://localhost:7687"
 USERNAME = "neo4j"
-PASSWORD = "DevOps12345"
+PASSWORD = "xxx"
 
 driver = GraphDatabase.driver(
     URI,
